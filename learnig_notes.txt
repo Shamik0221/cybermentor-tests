@@ -1,0 +1,58 @@
+Phase 0 Step of Python env, git repo
+
+Command for creating virtual Env /
+Step 1  Create the virtual environment.
+python -m venv venv  / 
+" Explanation for this command 
+What/why: a venv (virtual environment) is an isolated box that holds only this project's 
+tools — pytest, Playwright,so they never clash with other Python stuff on your PC. 
+The command builds that box; you'll see a new venv folder 
+appear in the file list on the left."
+
+Step 2 — Confirm the venv was built properly before activating.
+
+Test-Path .\venv\Scripts\Activate.ps1
+
+What/why: this checks whether the activation file actually exists this time. 
+It should print True. If it prints True, the venv is complete and safe to activate. 
+If it prints False, the creation failed again and we stop and look closer rather 
+than hitting the same wall.
+
+Step 3 Activate the venv. 
+".\venv\Scripts\Activate.ps1 "
+What/why: creating the box isn't enough — you have to "step into" it so commands use its 
+tools. Activating does that. Success looks like (venv) appearing at the start of your terminal 
+prompt. If you get a red "running scripts is disabled" error, run Set-ExecutionPolicy 
+-Scope CurrentUser RemoteSigned, answer Y, then try the activate line again — that's a normal 
+Windows safety setting, not a mistake you made.
+
+Step 4 Start Git tracking here:
+git init
+Explnatio for this command Creates the hidden .git folder so this project's changes get 
+tracked. One repo, right folder this time.
+
+Step 5 — Name the branch main:
+git branch -M main
+Renames the default branch to main, which is what GitHub expects.
+Step 6 — Create a clean README:
+"# CyberMentor Test Automation" | Out-File -Encoding utf8 README.md
+Writes a properly-encoded README so we have a first file to save. It'll appear in the file 
+list on the left.
+
+Step 7 — Stage and commit it:
+git add README.md
+git commit -m "Initial commit"
+
+
+Step 8 — Copy the correct URL.
+On the repo page, click the green Code button → HTTPS tab → copy the URL. It must read exactly:
+https://github.com/Shamik0221/cybermentor-tests.git
+Why this matters: last time the whole https://... got pasted into the repo-name box, creating that doubled-up URL. Copy it fresh from this button so it's clean.
+Step 9 — Point your local repo at GitHub.
+Paste the clean URL into this command:
+git remote add origin https://github.com/Shamik0221/cybermentor-tests.git
+What/why: a remote is a nickname for the online copy of your repo. origin is the conventional name for "my main GitHub copy." This tells your local Git where to send code.
+Step 10— Verify the remote is clean before pushing.
+git remote -v
+Why: this prints the URL Git will use. Check it shows the clean .../cybermentor-tests.git — not doubled up. Better to catch a bad URL now than during the push.
+Do Steps 1–4 and paste me the output of git remote -v. I want to confirm the URL is clean before you push — once that checks out, I'll give you the one push command and we're done with Phase 0.
