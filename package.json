@@ -1,0 +1,25 @@
+{
+  "name": "cybermentor-tests",
+  "version": "1.0.0",
+  "description": "The phases\r Phase 0 — Foundation setup\r Steps 1.\r Goal: a working, isolated project environment. Install Python, VS Code, Git; create the folder and virtual environment; make the empty GitHub repo.\r Done when: you can open the folder in VS Code, activate the venv, and push an empty repo to GitHub.\r ~0.5 day.\r Phase 1 — Language + test machinery\r Steps 2–3.\r Goal: enough Python to build the framework, and the ability to run tests. Learn variables, functions, lists, dictionaries, imports, and classes (classes are the foundation of POM). Then write a trivial pytest test and watch it go green.\r Done when: you understand what a class is, and pytest finds and runs your test.\r ~1 week part-time. Shrinks to 2–3 days if your prior JS/Java carries over.\r Phase 2 — Browser automation (the UI layer)\r Steps 4–6.\r Goal: drive the CyberMentor chatbot from code, then organize it properly. First make Playwright open Chrome and navigate. Then interact with the widget — handle the iframe question and the wait-for-reply problem. Then refactor the messy test into a clean Page Object Model (ChatWidgetPage, maybe LoginPage).\r Done when: a test types a message, waits correctly for the bot's reply, and reads it — all through page-object methods, not raw selectors.\r This closes Gaps 1 and 2 — your two most-repeated CV weaknesses.\r ~1.5 weeks part-time.\r Phase 3 — API-level tests\r Step 7.\r Goal: test CyberMentor's FastAPI endpoints directly in pytest (no browser). Simpler than Phase 2 — a deliberate breather.\r Done when: you have pytest tests hitting real endpoints and asserting on the responses.\r Closes Gap 6.\r ~2 days part-time.\r Phase 4 — AI-specific testing (your differentiator)\r Step 8.\r Goal: the tests that make your CV stand out. Safety-layer checks (Doorman blocks/allows correctly), RAG retrieval checks (right chunks come back), and output validation that handles LLM non-determinism (assert properties, not exact strings; mock expensive calls where sensible).\r Done when: you have an eval/regression suite over the AI behaviors, designed around non-determinism.\r Closes Gap 3.\r ~1 week part-time. Don't rush this one — it's your edge.\r Phase 5 — Automation / CI-CD\r Step 9.\r Goal: the whole suite runs automatically on every push via GitHub Actions, with a green badge to screenshot for your CV.\r Done when: a push triggers the pipeline and it goes green on GitHub.\r Closes Gap 4. This is the \"core done\" point — all six main gaps closed.\r ~2 days part-time.\r Phase 6 — Optional keyword wins\r Step 10.\r Goal: cheap extras only if you have energy left. A small BDD layer (behave/pytest-bdd) for the Cucumber keyword, and a Locust load test for the performance keyword.\r Done when: whichever you choose runs. Fully skippable.\r Closes Gaps 5 and 7.\r ~2–3 days part-time.",
+  "main": "index.js",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {},
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Shamik0221/cybermentor-tests.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Shamik0221/cybermentor-tests/issues"
+  },
+  "homepage": "https://github.com/Shamik0221/cybermentor-tests#readme",
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12"
+  }
+}
